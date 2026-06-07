@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confeitaria Delícias da Jany</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- BLOQUEIA QUEM NÃO ESTÁ LOGADO -->
+    <script>
+        if (!localStorage.getItem("user")) {
+            window.location.href = "login.html";
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    🍰 Confeitaria Delícias da Jany
+    <div class="user-menu">
+        <span id="nomeUsuario"></span>
+        <button class="logout" onclick="logout()">Sair</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- LISTA DE PRODUTOS -->
+    <div class="produtos">
+        <h2>Produtos</h2>
+
+        <div class="produto">
+            <span>Cupcake de Chocolate</span>
+            <span>R$ 8,00</span>
+            <span id="estoque-Cupcake de Chocolate">Estoque: 10</span>
+            <button onclick="addCarrinho('Cupcake de Chocolate', 8)">Adicionar</button>
+        </div>
+
+        <div class="produto">
+            <span>Bolo de Morango</span>
+            <span>R$ 35,00</span>
+            <span id="estoque-Bolo de Morango">Estoque: 5</span>
+            <button onclick="addCarrinho('Bolo de Morango', 35)">Adicionar</button>
+        </div>
+
+        <div class="produto">
+            <span>Cookie</span>
+            <span>R$ 5,00</span>
+            <span id="estoque-Cookie">Estoque: 20</span>
+            <button onclick="addCarrinho('Cookie', 5)">Adicionar</button>
+        </div>
+
+        <div class="produto">
+            <span>Torta de Limão</span>
+            <span>R$ 22,00</span>
+            <span id="estoque-Torta de Limão">Estoque: 8</span>
+            <button onclick="addCarrinho('Torta de Limão', 22)">Adicionar</button>
+        </div>
+    </div>
+
+    <!-- CARRINHO -->
+    <div class="carrinho">
+        <h2>Carrinho</h2>
+        <ul id="listaCarrinho"></ul>
+        <h3>Total: R$ <span id="total">0.00</span></h3>
+        <button class="finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
+    </div>
+</div>
+
+<!-- CONTROLE DE ESTOQUE -->
+<div class="card">
+    <h2>Controle de Estoque</h2>
+    <label class="produto-controle">Produto:</label>
+    <select id="produtoEstoque">
+        <option value="Cupcake de Chocolate">Cupcake de Chocolate</option>
+        <option value="Bolo de Morango">Bolo de Morango</option>
+        <option value="Cookie">Cookie</option>
+        <option value="Torta de Limão">Torta de Limão</option>
+    </select>
+
+    <label class="quantidade-saida">(+entrada / -saída):</label>
+    <input type="number" id="quantidadeEstoque" value="0">
+
+    <button class="atualizar-estoque" onclick="atualizarManualEstoque()">Atualizar Estoque</button>
+</div>
+
+<script src="script.js"></script>
+<script>
+    // Mostra o nome do usuário no menu
+    function exibirNomeUsuario() {
+        const user = JSON.parse(localStorage.getItem("user"));
+        if (user) {
+            document.getElementById("nomeUsuario").textContent = `Olá, ${user.nome}`;
+        }
+    }
+
+    window.onload = function() {
+        exibirNomeUsuario();
+        atualizarEstoque(); // Atualiza visual do estoque no carregamento
+    };
+
+    // Função para atualizar manualmente o estoque
+    function atualizarManualEstoque() {
+        const produto = document.getElementById("produtoEstoque").value;
+        const quantidade = parseInt(document.getElementById("quantidadeEstoque").value);
+        alterarEstoque(produto, quantidade);
+        alert(`Estoque atualizado! ${produto}: ${estoque[produto]} unidades`);
+    }
+</script>
+
+</body>
+</html>
+
+

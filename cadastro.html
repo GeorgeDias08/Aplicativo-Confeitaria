@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Confeitaria</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            width: 320px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #00000020;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ff99bb;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff4d88;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: #ff4d88;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Cadastro</h2>
+
+    <input id="nome" type="text" placeholder="Nome" required>
+    <input id="email" type="email" placeholder="E-mail" required>
+    <input id="senha" type="password" placeholder="Senha" required>
+
+    <button onclick="cadastrar()">Cadastrar</button>
+
+    <p>Já tem conta? <a href="login.html">Entrar</a></p>
+</div>
+
+<script>
+function cadastrar() {
+    const nome = document.getElementById("nome").value;
+    const email = document.getElementById("email").value;
+    const senha = document.getElementById("senha").value;
+
+    if (!nome || !email || !senha) {
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    const user = { nome, email, senha };
+    localStorage.setItem("user", JSON.stringify(user));
+
+    alert("Cadastro realizado com sucesso!");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
