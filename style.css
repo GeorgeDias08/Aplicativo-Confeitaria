@@ -4,7 +4,6 @@
     box-sizing: border-box;
 }
 
-/* ----- GERAL ----- */
 body {
     font-family: Arial, sans-serif;
     background: #fff5f8;
@@ -12,7 +11,6 @@ body {
     padding: 0;
 }
 
-/* ----- CABEÇALHO ----- */
 header {
     background: #ff4d88;
     color: #fff;
@@ -23,7 +21,6 @@ header {
     position: relative;
 }
 
-/* Menu do usuário */
 .user-menu {
     position: absolute;
     top: 20px;
@@ -48,28 +45,34 @@ header {
     background: #222;
 }
 
-/* ----- CONTEÚDO PRINCIPAL ----- */
 .container {
     display: flex;
+    justify-content: center;
     padding: 20px;
-    gap: 40px; /* aumento do espaçamento entre produtos e carrinho */
+    gap: 40px;
+    width: 100%;
 }
 
 .card {
     background-color: #f383a8;
-    margin: 35px 0px 2px 700px;
-    max-width: 400px;
-    width: 700px;
-    height: 195px;
     border-radius: 12px;
+    padding: 20px;
+    margin: 35px auto 40px;
+    width: 100%;
+    max-width: 450px;
     display: flow-root;
     position: relative;
-    padding: 5px;
+    box-shadow: 0 4px 15px #00000015;
+}
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 15px;
 }
 
 h2 {
-    margin: 20px 50px 10px 90px;
-    
+    text-align: center;
+    margin: 10px 0;    
 }
 
 #quantidadeEstoque {
@@ -85,13 +88,8 @@ h2 {
 }
 
 .atualizar-estoque {
-    background: #ff4d88;
-    color: #fff;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 5px;
-    cursor: pointer;
-    margin: 10px 50px 0px 130px;
+    display: block;
+    margin: 20px auto 0;
 }
 
 .produto-controle {
@@ -105,24 +103,24 @@ h2 {
     width: 170px;
 }
 
-/* ----- LISTAS ----- */
 .produtos, .carrinho {
     background: #fff;
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 0 10px #00000020;
     width: 50%;
+    max-width: 500px;
 }
 
 .produto {
     display: flex;
-    align-items: center; /* Garante que fiquem alinhados verticalmente no centro da linha */
+    align-items: center;
     padding: 15px 0;
     border-bottom: 1px solid #ffe0eb;
 }
 
 .produto span:first-child {
-    flex: 1; /* Faz o nome "empurrar" o resto para a direita */
+    flex: 1;
 }
 
 .produto .preco-valor {
@@ -144,7 +142,6 @@ h2 {
     gap: 10px;
 }
 
-/* ----- BOTÕES ----- */
 button {
     background: #ff4d88;
     color: #fff;
