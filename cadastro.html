@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +15,14 @@
             align-items: center;
             height: 100vh;
             margin: 0;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .cadastrar {
+            text-align: center;
         }
 
         .card {
@@ -46,41 +55,42 @@
             text-decoration: none;
             color: #ff4d88;
         }
-
     </style>
 </head>
+
 <body>
 
-<div class="card">
-    <h2>Cadastro</h2>
+    <div class="card">
+        <h2>Cadastro</h2>
 
-    <input id="nome" type="text" placeholder="Nome" required>
-    <input id="email" type="email" placeholder="E-mail" required>
-    <input id="senha" type="password" placeholder="Senha" required>
+        <input id="nome" type="text" placeholder="Nome" required>
+        <input id="email" type="email" placeholder="E-mail" required>
+        <input id="senha" type="password" placeholder="Senha" required>
 
-    <button onclick="cadastrar()">Cadastrar</button>
+        <button onclick="cadastrar()">Cadastrar</button>
 
-    <p>Já tem conta? <a href="login.html">Entrar</a></p>
-</div>
+        <p class="cadastrar">Já tem conta? <a href="login.html">Entrar</a></p>
+    </div>
 
-<script>
-function cadastrar() {
-    const nome = document.getElementById("nome").value;
-    const email = document.getElementById("email").value;
-    const senha = document.getElementById("senha").value;
+    <script>
+        function cadastrar() {
+            const nome = document.getElementById("nome").value;
+            const email = document.getElementById("email").value;
+            const senha = document.getElementById("senha").value;
 
-    if (!nome || !email || !senha) {
-        alert("Preencha todos os campos!");
-        return;
-    }
+            if (!nome || !email || !senha) {
+                alert("Preencha todos os campos!");
+                return;
+            }
 
-    const user = { nome, email, senha };
-    localStorage.setItem("user", JSON.stringify(user));
+            const user = { nome, email, senha };
+            localStorage.setItem("user", JSON.stringify(user));
 
-    alert("Cadastro realizado com sucesso!");
-    window.location.href = "login.html";
-}
-</script>
+            alert("Cadastro realizado com sucesso!");
+            window.location.href = "login.html";
+        }
+    </script>
 
 </body>
+
 </html>

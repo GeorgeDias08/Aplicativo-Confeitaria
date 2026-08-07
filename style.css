@@ -12,7 +12,7 @@ body {
 }
 
 header {
-    background: #ff4d88;
+    background: #e997b6;
     color: #fff;
     padding: 20px;
     text-align: center;
@@ -54,7 +54,7 @@ header {
 }
 
 .card {
-    background-color: #f383a8;
+    background-color: #e997b6;
     border-radius: 12px;
     padding: 20px;
     margin: 35px auto 40px;
@@ -74,6 +74,7 @@ header {
     height: 27px;
     width: 100px;
     margin: 5px;
+    padding: 5px;
 }
 
 .quantidade-saida {

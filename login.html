@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +15,10 @@
             align-items: center;
             height: 100vh;
             margin: 0;
+        }
+
+        h2 {
+            text-align: center;
         }
 
         .card {
@@ -46,42 +51,47 @@
             text-decoration: none;
             color: #ff4d88;
         }
+
+        .cadastro {
+            text-align: center;
+        }
     </style>
 </head>
 
 <body>
 
-<div class="card">
-    <h2>Login</h2>
+    <div class="card">
+        <h2>Login</h2>
 
-    <input id="email" type="email" placeholder="E-mail">
-    <input id="senha" type="password" placeholder="Senha">
+        <input id="email" type="email" placeholder="E-mail">
+        <input id="senha" type="password" placeholder="Senha">
 
-    <button onclick="logar()">Entrar</button>
+        <button onclick="logar()">Entrar</button>
 
-    <p>Não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
-</div>
+        <p class="cadastro">Não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+    </div>
 
-<script>
-function logar() {
-    const email = document.getElementById("email").value;
-    const senha = document.getElementById("senha").value;
+    <script>
+        function logar() {
+            const email = document.getElementById("email").value;
+            const senha = document.getElementById("senha").value;
 
-    const user = JSON.parse(localStorage.getItem("user"));
+            const user = JSON.parse(localStorage.getItem("user"));
 
-    if (!user) {
-        alert("Nenhum usuário cadastrado!");
-        return;
-    }
+            if (!user) {
+                alert("Nenhum usuário cadastrado!");
+                return;
+            }
 
-    if (email === user.email && senha === user.senha) {
-        alert("Login concluído!");
-        window.location.href = "index.html";
-    } else {
-        alert("E-mail ou senha incorretos!");
-    }
-}
-</script>
+            if (email === user.email && senha === user.senha) {
+                alert("Login concluído!");
+                window.location.href = "index.html";
+            } else {
+                alert("E-mail ou senha incorretos!");
+            }
+        }
+    </script>
 
 </body>
+
 </html>
